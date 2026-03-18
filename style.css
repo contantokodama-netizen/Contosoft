@@ -1,0 +1,517 @@
+/* ── Reset & Base ───────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #FFFFFF;
+  color: #000000;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Utility Colors ─────────────────────────── */
+.text-red {
+  color: #FF0000;
+}
+
+.text-green {
+  color: #008000;
+}
+
+/* ── Container ──────────────────────────────── */
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Fade-in on scroll ──────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══════════════════════════════════════════════
+   A. HEADLINE
+   ══════════════════════════════════════════════ */
+.section-headline {
+  padding: 64px 20px 40px;
+  background: #FFFFFF;
+}
+
+.badge-18 {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 14px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #000000;
+}
+
+.headline-title {
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  color: #000000;
+}
+
+.headline-rule {
+  width: 80px;
+  height: 3px;
+  background: #FF0000;
+  margin-bottom: 20px;
+}
+
+.headline-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #333333;
+  max-width: 420px;
+  margin-bottom: 32px;
+}
+
+/* ══════════════════════════════════════════════
+   B. ACCORDION (CATEGORIAS)
+   ══════════════════════════════════════════════ */
+.section-accordions {
+  padding: 48px 20px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #666666;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accordion-item {
+  border: 1px solid #000000;
+  background: #FFFFFF;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.accordion-item:hover {
+  border-color: #FF0000;
+}
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 20px 24px;
+  background: none;
+  border: none;
+  color: #000000;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.accordion-header .acc-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #000000;
+}
+
+.accordion-header .acc-subtitle {
+  font-size: 12px;
+  color: #666666;
+  margin-top: 4px;
+}
+
+.accordion-header .acc-arrow {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: #FF0000;
+  transition: transform 0.3s ease;
+}
+
+.accordion-item.open .acc-arrow {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.accordion-body-inner {
+  padding: 0 24px 24px;
+}
+
+/* Placeholder para imagem dentro da sanfona */
+.img-placeholder {
+  width: 100%;
+  max-width: 600px;
+  height: 400px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #CCCCCC;
+  background: #F9F9F9;
+  color: #999999;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.accordion-body-inner .story-text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #000000;
+}
+
+/* ══════════════════════════════════════════════
+   C. COMUNIDADE
+   ══════════════════════════════════════════════ */
+.section-comunidade {
+  padding: 0 20px 32px;
+}
+
+.comunidade-box {
+  background: #FFFFFF;
+  padding: 32px;
+}
+
+.comunidade-title {
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+  line-height: 1.3;
+  color: #000000;
+}
+
+.comunidade-desc {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.75;
+}
+
+/* ══════════════════════════════════════════════
+   D. MEGA BÔNUS
+   ══════════════════════════════════════════════ */
+.section-bonus {
+  padding: 0 20px 32px;
+}
+
+.bonus-box {
+  background: #FFFFFF;
+  padding: 32px;
+  border: 3px solid #FF0000;
+}
+
+.bonus-box-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.bonus-box-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  background: #FF0000;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+.bonus-box-title {
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  color: #000000;
+}
+
+.bonus-box-desc {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.7;
+}
+
+.bonus-card {
+  background: #FFFFFF;
+  border: none;
+  border-top: 1px solid #E0E0E0;
+  padding: 20px;
+  margin-top: 0;
+}
+
+.bonus-card:hover {
+  border-color: #E0E0E0;
+}
+
+.bonus-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.bonus-card-number {
+  font-size: 11px;
+  font-weight: 800;
+  color: #999999;
+  letter-spacing: 0.1em;
+}
+
+.bonus-card-price {
+  font-size: 11px;
+  font-weight: 800;
+  color: #008000;
+  background: rgba(0, 128, 0, 0.08);
+  padding: 3px 10px;
+  letter-spacing: 0.05em;
+}
+
+.bonus-card-title {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  line-height: 1.3;
+  color: #000000;
+}
+
+.bonus-card-text {
+  font-size: 13px;
+  color: #333333;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.bonus-card-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #008000;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid #008000;
+  padding: 3px 10px;
+}
+
+/* ══════════════════════════════════════════════
+   E. CREDIBILIDADE / PROVA SOCIAL
+   ══════════════════════════════════════════════ */
+.section-credibilidade {
+  padding: 0 20px 32px;
+}
+
+.social-proof-title {
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-align: center;
+  margin-bottom: 24px;
+  color: #000000;
+}
+
+.social-proof-img {
+  width: 100%;
+  display: block;
+}
+
+/* ══════════════════════════════════════════════
+   F. SEGURANÇA E SIGILO
+   ══════════════════════════════════════════════ */
+.section-seguranca {
+  padding: 0 20px 32px;
+}
+
+.security-box {
+  background: #F2F2F2;
+  padding: 32px;
+}
+
+.security-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.security-lock-icon {
+  width: 36px;
+  height: 36px;
+  color: #008000;
+  margin-bottom: 12px;
+}
+
+.security-title {
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: #000000;
+}
+
+.security-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.security-card {
+  background: #FFFFFF;
+  padding: 20px;
+}
+
+.security-card-icon {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.security-card-title {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  color: #000000;
+}
+
+.security-card-text {
+  font-size: 13px;
+  color: #333333;
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════════════════════
+   G. OFERTA ÚNICA
+   ══════════════════════════════════════════════ */
+.section-oferta {
+  padding: 0 20px 64px;
+}
+
+.offer-box {
+  background: #FFFFFF;
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.offer-title {
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin-bottom: 24px;
+  color: #000000;
+}
+
+.offer-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+
+.price-old {
+  text-decoration: line-through;
+  color: #999999;
+  font-size: 16px;
+}
+
+.offer-price {
+  font-size: 42px;
+  font-weight: 900;
+  color: #000000;
+  letter-spacing: -0.02em;
+}
+
+.price-note {
+  font-size: 12px;
+  color: #666666;
+}
+
+/* ── CTA Button (Brutalista) ───────────────── */
+.btn-cta {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  color: #FFFFFF;
+  background: #FF0000;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-cta:hover {
+  background: #CC0000;
+}
+
+.btn-cta:active {
+  transform: scale(0.98);
+}
+
+.offer-cta {
+  margin-bottom: 16px;
+}
+
+.offer-footer {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF0000;
+}
